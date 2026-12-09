@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercícios de JavaScript — Letícia</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <h1>Exercícios de JavaScript</h1>
+    <p class="sub">Aluna: Letícia Felix de Oliveira — clique em um exercício para executar.</p>
+
+    <div class="barra">
+      <button type="button" class="btn-principal" onclick="menu()">Escolher exercício (1 a 48)</button>
+      <label>
+        <input type="checkbox" id="usarAlert">Mostrar resultado também em alert()
+      </label>
+    </div>
+
+    <div class="grade-exercicios" id="gradeExercicios"></div>
+
+    <div class="painel-saida">
+      <div class="painel-topo">
+        <span>Resultado na tela</span>
+        <button type="button" onclick="limparSaida()">Limpar</button>
+      </div>
+      <pre id="saida">Nenhum exercício executado ainda.</pre>
+    </div>
+
+    <script src="MeusExercicios.js"></script>
+    <script>
+      const grade = document.getElementById("gradeExercicios");
+      exercicios.forEach((fn, idx) => {
+        const num = idx + 1;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = String(num).padStart(2, "0");
+        btn.title = "Executar exercício " + num;
+        btn.addEventListener("click", () => {
+          limparSaida();
+          mostrar("=== Exercício " + num + " ===");
+          fn();
+        });
+        grade.appendChild(btn);
+      });
+    </script>
+  </body>
+</html>
